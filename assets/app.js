@@ -326,6 +326,28 @@
         s.addEventListener('input', upd);
         upd();
     }
+    // Adds a "Live lab" link to the menu and a "Live lab" button to the footer on every page
+    function initLiveLab() {
+        if (/aerolith-lab\.html$/.test(location.pathname)) return;
+        const ul = document.querySelector('#sections ul');
+        if (ul && !ul.querySelector('a[href="aerolith-lab.html"]')) {
+            const team = ul.querySelector('a[href="team.html"]');
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = 'aerolith-lab.html';
+            a.textContent = 'Live lab';
+            li.appendChild(a);
+            ul.insertBefore(li, team ? team.closest('li') : null);
+        }
+        const f = document.querySelector('footer .btns');
+        if (f && !f.querySelector('a[href="aerolith-lab.html"]')) {
+            const b = document.createElement('a');
+            b.className = 'btn';
+            b.href = 'aerolith-lab.html';
+            b.textContent = 'Live lab';
+            f.insertBefore(b, f.firstChild);
+        }
+    }
     initDust();
     initNodes();
     initPlay();
@@ -336,4 +358,5 @@
     initTeam();
     initFilter();
     initMenu();
+    initLiveLab();
 })();
